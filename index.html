@@ -1,831 +1,832 @@
-
 <!doctype html>
 <html lang="ja">
 
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f7fa">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#f5f7fa">
 
-<title>L判16分割プリントメーカー</title>
+    <title>L判16分割プリントメーカー</title>
 
-<style>
-:root {
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-    color: #18212f;
-    background: #f5f7fa;
-}
+    <style>
+        :root {
+            font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+            color: #18212f;
+            background: #f5f7fa;
+        }
 
-* {
-    box-sizing: border-box;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-body {
-    margin: 0;
-    padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
-    max-width: 760px;
-    margin-inline: auto;
-}
+        body {
+            margin: 0;
+            padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+            max-width: 760px;
+            margin-inline: auto;
+        }
 
-header {
-    padding: 22px 2px 14px;
-}
+        header {
+            padding: 22px 2px 14px;
+        }
 
-h1 {
-    font-size: 22px;
-    margin: 0 0 7px;
-    letter-spacing: .01em;
-}
+        h1 {
+            font-size: 22px;
+            margin: 0 0 7px;
+            letter-spacing: .01em;
+        }
 
-p {
-    line-height: 1.55;
-    color: #586579;
-    margin: 6px 0;
-}
+        p {
+            line-height: 1.55;
+            color: #586579;
+            margin: 6px 0;
+        }
 
-.panel {
-    background: #fff;
-    border: 1px solid #e1e6ed;
-    border-radius: 16px;
-    padding: 15px;
-    margin: 12px 0;
-    box-shadow: 0 2px 10px #18212f08;
-}
+        .panel {
+            background: #fff;
+            border: 1px solid #e1e6ed;
+            border-radius: 16px;
+            padding: 15px;
+            margin: 12px 0;
+            box-shadow: 0 2px 10px #18212f08;
+        }
 
-button, .filelabel {
-    appearance: none;
-    border: 0;
-    border-radius: 12px;
-    padding: 13px 16px;
-    background: #1769d2;
-    color: white;
-    font-size: 15px;
-    font-weight: 650;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 46px;
-    cursor: pointer;
-}
+        button,
+        .filelabel {
+            appearance: none;
+            border: 0;
+            border-radius: 12px;
+            padding: 13px 16px;
+            background: #1769d2;
+            color: white;
+            font-size: 15px;
+            font-weight: 650;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            cursor: pointer;
+        }
 
-button.secondary {
-    background: #edf2f8;
-    color: #233247;
-}
+        button.secondary {
+            background: #edf2f8;
+            color: #233247;
+        }
 
-button:disabled {
-    opacity: .4;
-    cursor: not-allowed;
-}
+        button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
 
-.filelabel input {
-    display: none;
-}
+        .filelabel input {
+            display: none;
+        }
 
-.actions {
-    display: flex;
-    gap: 9px;
-    flex-wrap: wrap;
-}
+        .actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
 
-#status {
-    font-size: 14px;
-    color: #425168;
-}
+        #status {
+            font-size: 14px;
+            color: #425168;
+        }
 
-.cropwrap {
-    width: 100%;
-    max-width: 520px;
-    margin: 12px auto 0;
-}
+        .cropwrap {
+            width: 100%;
+            max-width: 520px;
+            margin: 12px auto 0;
+        }
 
-.cropstage {
-    width: 100%;
-    aspect-ratio: 1.427;
-    overflow: hidden;
-    background: #e9edf2;
-    border-radius: 10px;
-    touch-action: none;
-    position: relative;
-}
+        .cropstage {
+            width: 100%;
+            aspect-ratio: 1.427;
+            overflow: hidden;
+            background: #e9edf2;
+            border-radius: 10px;
+            touch-action: none;
+            position: relative;
+        }
 
-canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
 
-.cropstage:after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 1px solid #00000012;
-    border-radius: 10px;
-    pointer-events: none;
-}
+        .cropstage:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1px solid #00000012;
+            border-radius: 10px;
+            pointer-events: none;
+        }
 
-.cropnum {
-    font-size: 14px;
-    font-weight: 700;
-    color: #344256;
-}
+        .cropnum {
+            font-size: 14px;
+            font-weight: 700;
+            color: #344256;
+        }
 
-.controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 12px;
-}
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
 
-.controls input {
-    flex: 1;
-    accent-color: #1769d2;
-}
+        .controls input {
+            flex: 1;
+            accent-color: #1769d2;
+        }
 
-.controls span {
-    font-size: 13px;
-    color: #607086;
-    min-width: 36px;
-    text-align: right;
-}
+        .controls span {
+            font-size: 13px;
+            color: #607086;
+            min-width: 36px;
+            text-align: right;
+        }
 
-.gridpreview {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 3px;
-    background: white;
-    padding: 3px;
-    aspect-ratio: 127/89;
-    border: 1px solid #d9e0e8;
-    border-radius: 5px;
-    overflow: hidden;
-}
+        .gridpreview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3px;
+            background: white;
+            padding: 3px;
+            aspect-ratio: 127/89;
+            border: 1px solid #d9e0e8;
+            border-radius: 5px;
+            overflow: hidden;
+        }
 
-.gridpreview img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    min-width: 0;
-    min-height: 0;
-}
+        .gridpreview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-width: 0;
+            min-height: 0;
+        }
 
-.note {
-    font-size: 12px;
-    color: #69778b;
-}
+        .note {
+            font-size: 12px;
+            color: #69778b;
+        }
 
-#result {
-    display: none;
-}
+        #result {
+            display: none;
+        }
 
-#result img {
-    width: 100%;
-    height: auto;
-    border: 1px solid #dce2ea;
-    border-radius: 8px;
-}
+        #result img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #dce2ea;
+            border-radius: 8px;
+        }
 
-footer {
-    font-size: 12px;
-    color: #718096;
-    padding: 8px 3px 28px;
-}
-</style>
+        footer {
+            font-size: 12px;
+            color: #718096;
+            padding: 8px 3px 28px;
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <h1> L判・写真16分割メーカー</h1>
-    <p>写真を16枚選び、1枚ずつ指で位置・拡大率を調整。L判1枚に4×4で並べます。</p>
-</header>
+    <header>
+        <h1> L判・写真16分割メーカー</h1>
+        <p>写真を16枚選び、1枚ずつ指で位置・拡大率を調整。L判1枚に4×4で並べます。</p>
+    </header>
 
-<section class="panel">
+    <section class="panel">
 
-    <div class="actions">
-        <label class="filelabel">
-            写真を16枚選ぶ
-            <input id="picker" type="file" accept="image/*" multiple>
-        </label>
-    </div>
-
-    <p id="status" aria-live="polite">
-        まず写真を16枚選択してください。
-    </p>
-
-    <p class="note">
-        選択順に1〜16番へ配置します。写真はこの端末内で処理され、サーバーには送信されません。
-    </p>
-
-</section>
-
-<section class="panel" id="editor" hidden>
-
-    <div class="cropnum" id="cropnum">写真 1 / 16</div>
-
-    <p>
-        画像をドラッグして位置を調整。下のスライダーで拡大・縮小できます。
-    </p>
-
-    <div class="cropwrap">
-        <div class="cropstage">
-            <canvas id="crop" width="900" height="631"></canvas>
+        <div class="actions">
+            <label class="filelabel">
+                写真を16枚選ぶ
+                <input id="picker" type="file" accept="image/*" multiple>
+            </label>
         </div>
-    </div>
 
-    <div class="controls">
-        <span>拡大</span>
-        <input id="zoom" type="range" min="1" max="3" step=".01" value="1">
-        <span id="zoomval">1.00×</span>
-    </div>
+        <p id="status" aria-live="polite">
+            まず写真を16枚選択してください。
+        </p>
 
-    <!-- 回転ボタン -->
-    <div class="actions" style="margin-top:12px">
-        <button class="secondary" id="rotate">
-            ↻ 90°回転
-        </button>
-    </div>
+        <p class="note">
+            選択順に1〜16番へ配置します。写真はこの端末内で処理され、サーバーには送信されません。
+        </p>
 
-    <div class="actions" style="margin-top:14px;justify-content:space-between">
-        <button class="secondary" id="prev">前へ</button>
-        <button id="next">次の写真へ</button>
-    </div>
+    </section>
 
-    <p class="note">
-        写真枠はL判の4×4配置に合わせた横長比率です。
-        顔などが中央から外れている場合は、ドラッグして調整してください。
-    </p>
+    <section class="panel" id="editor" hidden>
 
-</section>
+        <div class="cropnum" id="cropnum">写真 1 / 16</div>
 
-<section class="panel" id="previewpanel" hidden>
+        <p>
+            画像をドラッグして位置を調整。下のスライダーで拡大・縮小できます。
+        </p>
 
-    <strong>配置プレビュー</strong>
+        <div class="cropwrap">
+            <div class="cropstage">
+                <canvas id="crop" width="900" height="631"></canvas>
+            </div>
+        </div>
 
-    <p class="note">
-        白い区切り線を入れた4×4レイアウトです。
-    </p>
+        <div class="controls">
+            <span>拡大</span>
+            <input id="zoom" type="range" min="1" max="3" step=".01" value="1">
+            <span id="zoomval">1.00×</span>
+        </div>
 
-    <div class="gridpreview" id="gridpreview"></div>
+        <!-- 回転ボタン -->
+        <div class="actions" style="margin-top:12px">
+            <button class="secondary" id="rotate">
+                ↻ 90°回転
+            </button>
+        </div>
 
-    <div class="actions" style="margin-top:14px">
-        <button id="make">L判画像を作成</button>
-        <button class="secondary" id="editagain">トリミングを見直す</button>
-    </div>
+        <div class="actions" style="margin-top:14px;justify-content:space-between">
+            <button class="secondary" id="prev">前へ</button>
+            <button id="next">次の写真へ</button>
+        </div>
 
-</section>
+        <p class="note">
+            写真枠はL判の4×4配置に合わせた横長比率です。
+            顔などが中央から外れている場合は、ドラッグして調整してください。
+        </p>
 
-<section class="panel" id="result">
+    </section>
 
-    <strong>完成画像</strong>
+    <section class="panel" id="previewpanel" hidden>
 
-    <p>印刷前にプレビューを確認してください。</p>
+        <strong>配置プレビュー</strong>
 
-    <img id="resultimg" alt="L判16分割の完成画像">
+        <p class="note">
+            白い区切り線を入れた4×4レイアウトです。
+        </p>
 
-    <div class="actions" style="margin-top:14px">
-        <button id="save">画像を保存・共有</button>
-        <button class="secondary" id="restart">最初から作る</button>
-    </div>
+        <div class="gridpreview" id="gridpreview"></div>
 
-    <p class="note">
-        Canonで印刷するときは、用紙をL判・写真用紙に設定し、
-        「フチなし」はオフ、「用紙に合わせる」または適切な倍率を選んでください。
-        プリンター側の印刷可能領域により、端がわずかに切れる場合があります。
-    </p>
+        <div class="actions" style="margin-top:14px">
+            <button id="make">L判画像を作成</button>
+            <button class="secondary" id="editagain">トリミングを見直す</button>
+        </div>
 
-</section>
+    </section>
 
-<footer>
-    出力サイズ：1500 × 1051 px（L判横・約300dpi相当）。
-    写真間の白い余白：約1mm相当。
-</footer>
+    <section class="panel" id="result">
 
-<script>
-(() => {
+        <strong>完成画像</strong>
 
-    const picker = document.getElementById('picker');
-    const status = document.getElementById('status');
+        <p>印刷前にプレビューを確認してください。</p>
 
-    const editor = document.getElementById('editor');
-    const previewpanel = document.getElementById('previewpanel');
+        <img id="resultimg" alt="L判16分割の完成画像">
 
-    const canvas = document.getElementById('crop');
-    const ctx = canvas.getContext('2d');
+        <div class="actions" style="margin-top:14px">
+            <button id="save">画像を保存・共有</button>
+            <button class="secondary" id="restart">最初から作る</button>
+        </div>
 
-    const zoom = document.getElementById('zoom');
-    const zoomval = document.getElementById('zoomval');
+        <p class="note">
+            Canonで印刷するときは、用紙をL判・写真用紙に設定し、
+            「フチなし」はオフ、「用紙に合わせる」または適切な倍率を選んでください。
+            プリンター側の印刷可能領域により、端がわずかに切れる場合があります。
+        </p>
 
-    const cropnum = document.getElementById('cropnum');
+    </section>
 
-    const prev = document.getElementById('prev');
-    const next = document.getElementById('next');
+    <footer>
+        出力サイズ：1500 × 1051 px（L判横・約300dpi相当）。
+        写真間の白い余白：約1mm相当。
+    </footer>
 
-    const gridpreview = document.getElementById('gridpreview');
+    <script>
+        (() => {
 
-    const result = document.getElementById('result');
-    const resultimg = document.getElementById('resultimg');
+            const picker = document.getElementById('picker');
+            const status = document.getElementById('status');
 
-    let items = [];
-    let index = 0;
-    let pointer = null;
-    let dragStart = null;
+            const editor = document.getElementById('editor');
+            const previewpanel = document.getElementById('previewpanel');
 
-    const CW = 900;
-    const CH = 631;
+            const canvas = document.getElementById('crop');
+            const ctx = canvas.getContext('2d');
 
-    // ---------------------------------
-    // 共通描画処理（回転・拡大・位置調整）
-    // ---------------------------------
+            const zoom = document.getElementById('zoom');
+            const zoomval = document.getElementById('zoomval');
 
-    function drawItem(target, item, boxW, boxH, offsetX = 1, offsetY = 1) {
+            const cropnum = document.getElementById('cropnum');
 
-        const rotated = (item.rotation || 0) % 180 !== 0;
+            const prev = document.getElementById('prev');
+            const next = document.getElementById('next');
 
-        const fitW = rotated ? item.img.height : item.img.width;
-        const fitH = rotated ? item.img.width : item.img.height;
+            const gridpreview = document.getElementById('gridpreview');
 
-        const scale = Math.max(
-            boxW / fitW,
-            boxH / fitH
-        ) * item.zoom;
+            const result = document.getElementById('result');
+            const resultimg = document.getElementById('resultimg');
 
-        const w = item.img.width * scale;
-        const h = item.img.height * scale;
+            let items = [];
+            let index = 0;
+            let pointer = null;
+            let dragStart = null;
 
-        target.save();
+            const CW = 900;
+            const CH = 631;
 
-        target.translate(
-            boxW / 2 + item.x * offsetX,
-            boxH / 2 + item.y * offsetY
-        );
+            // ---------------------------------
+            // 共通描画処理（回転・拡大・位置調整）
+            // ---------------------------------
 
-        target.rotate(
-            (item.rotation || 0) * Math.PI / 180
-        );
+            function drawItem(target, item, boxW, boxH, offsetX = 1, offsetY = 1) {
 
-        target.drawImage(
-            item.img,
-            -w / 2,
-            -h / 2,
-            w,
-            h
-        );
+                const rotated = (item.rotation || 0) % 180 !== 0;
 
-        target.restore();
-    }
+                const fitW = rotated ? item.img.height : item.img.width;
+                const fitH = rotated ? item.img.width : item.img.height;
 
-    // ---------------------------------
-    // 編集画面の描画
-    // ---------------------------------
+                const scale = Math.max(
+                    boxW / fitW,
+                    boxH / fitH
+                ) * item.zoom;
 
-    function draw() {
+                const w = item.img.width * scale;
+                const h = item.img.height * scale;
 
-        const item = items[index];
+                target.save();
 
-        if (!item) return;
-
-        ctx.clearRect(0, 0, CW, CH);
-
-        ctx.fillStyle = '#e8edf3';
-        ctx.fillRect(0, 0, CW, CH);
-
-        drawItem(ctx, item, CW, CH);
-
-        cropnum.textContent = `写真 ${index + 1} / 16`;
-
-        zoom.value = item.zoom;
-        zoomval.textContent = item.zoom.toFixed(2) + '×';
-
-        prev.disabled = index === 0;
-
-        next.textContent = index === 15
-            ? 'プレビューへ'
-            : '次の写真へ';
-    }
-
-    function showEditor() {
-
-        editor.hidden = false;
-        previewpanel.hidden = true;
-        result.style.display = 'none';
-
-        draw();
-    }
-
-    // ---------------------------------
-    // 写真読み込み
-    // ---------------------------------
-
-    picker.addEventListener('change', async e => {
-
-        const files = [...e.target.files]
-            .filter(f => f.type.startsWith('image/'));
-
-        if (files.length !== 16) {
-
-            status.textContent =
-                `${files.length}枚選択されています。16枚ちょうど選んでください。もう一度「写真を16枚選ぶ」から選択してください。`;
-
-            return;
-        }
-
-        status.textContent = '写真を読み込んでいます…';
-
-        items = [];
-
-        try {
-
-            for (const file of files) {
-
-                status.textContent =
-                    `写真を読み込み中… ${items.length + 1} / 16`;
-
-                const url = URL.createObjectURL(file);
-                const source = new Image();
-
-                await new Promise((resolve, reject) => {
-
-                    source.onload = resolve;
-                    source.onerror = reject;
-
-                    source.src = url;
-
-                });
-
-                // メモリ負荷軽減のため最大1800pxに縮小
-                const maxSide = 1800;
-
-                const ratio = Math.min(
-                    1,
-                    maxSide / Math.max(
-                        source.naturalWidth,
-                        source.naturalHeight
-                    )
+                target.translate(
+                    boxW / 2 + item.x * offsetX,
+                    boxH / 2 + item.y * offsetY
                 );
 
-                const small = document.createElement('canvas');
-
-                small.width = Math.max(
-                    1,
-                    Math.round(source.naturalWidth * ratio)
+                target.rotate(
+                    (item.rotation || 0) * Math.PI / 180
                 );
 
-                small.height = Math.max(
-                    1,
-                    Math.round(source.naturalHeight * ratio)
+                target.drawImage(
+                    item.img,
+                    -w / 2,
+                    -h / 2,
+                    w,
+                    h
                 );
 
-                small.getContext('2d', { alpha: false })
-                    .drawImage(
-                        source,
-                        0,
-                        0,
-                        small.width,
-                        small.height
-                    );
-
-                source.src = '';
-
-                URL.revokeObjectURL(url);
-
-                items.push({
-                    file,
-                    img: small,
-                    zoom: 1,
-                    x: 0,
-                    y: 0,
-                    rotation: 0
-                });
-
+                target.restore();
             }
 
-            index = 0;
+            // ---------------------------------
+            // 編集画面の描画
+            // ---------------------------------
 
-            status.textContent =
-                '16枚読み込みました。1枚ずつトリミングしてください。';
+            function draw() {
 
-            showEditor();
+                const item = items[index];
 
-        } catch (err) {
+                if (!item) return;
 
-            status.textContent =
-                '写真を読み込めませんでした。別の写真でお試しください。';
+                ctx.clearRect(0, 0, CW, CH);
 
-        }
+                ctx.fillStyle = '#e8edf3';
+                ctx.fillRect(0, 0, CW, CH);
 
-    });
+                drawItem(ctx, item, CW, CH);
 
-    // ---------------------------------
-    // ドラッグ操作
-    // ---------------------------------
+                cropnum.textContent = `写真 ${index + 1} / 16`;
 
-    function point(e) {
+                zoom.value = item.zoom;
+                zoomval.textContent = item.zoom.toFixed(2) + '×';
 
-        const r = canvas.getBoundingClientRect();
+                prev.disabled = index === 0;
 
-        return {
-            x: (e.clientX - r.left) * CW / r.width,
-            y: (e.clientY - r.top) * CH / r.height
-        };
+                next.textContent = index === 15
+                    ? 'プレビューへ'
+                    : '次の写真へ';
+            }
 
-    }
+            function showEditor() {
 
-    canvas.addEventListener('pointerdown', e => {
+                editor.hidden = false;
+                previewpanel.hidden = true;
+                result.style.display = 'none';
 
-        pointer = e.pointerId;
+                draw();
+            }
 
-        canvas.setPointerCapture(pointer);
+            // ---------------------------------
+            // 写真読み込み
+            // ---------------------------------
 
-        dragStart = {
-            p: point(e),
-            x: items[index].x,
-            y: items[index].y
-        };
+            picker.addEventListener('change', async e => {
 
-    });
+                const files = [...e.target.files]
+                    .filter(f => f.type.startsWith('image/'));
 
-    canvas.addEventListener('pointermove', e => {
+                if (files.length !== 16) {
 
-        if (pointer !== e.pointerId || !dragStart) return;
+                    status.textContent =
+                        `${files.length}枚選択されています。16枚ちょうど選んでください。もう一度「写真を16枚選ぶ」から選択してください。`;
 
-        const p = point(e);
-
-        items[index].x =
-            dragStart.x + p.x - dragStart.p.x;
-
-        items[index].y =
-            dragStart.y + p.y - dragStart.p.y;
-
-        draw();
-
-    });
-
-    const end = () => {
-
-        pointer = null;
-        dragStart = null;
-
-    };
-
-    canvas.addEventListener('pointerup', end);
-    canvas.addEventListener('pointercancel', end);
-
-    // ---------------------------------
-    // 拡大・縮小
-    // ---------------------------------
-
-    zoom.addEventListener('input', () => {
-
-        items[index].zoom = Number(zoom.value);
-
-        draw();
-
-    });
-
-    // ---------------------------------
-    // 90度回転
-    // ---------------------------------
-
-    document.getElementById('rotate')
-        .addEventListener('click', () => {
-
-            if (!items[index]) return;
-
-            items[index].rotation =
-                ((items[index].rotation || 0) + 90) % 360;
-
-            draw();
-
-        });
-
-    // ---------------------------------
-    // 前へ・次へ
-    // ---------------------------------
-
-    prev.addEventListener('click', () => {
-
-        index = Math.max(0, index - 1);
-
-        draw();
-
-    });
-
-    next.addEventListener('click', () => {
-
-        if (index < 15) {
-
-            index++;
-
-            draw();
-
-        } else {
-
-            showPreview();
-
-        }
-
-    });
-
-    // ---------------------------------
-    // 4×4プレビュー
-    // ---------------------------------
-
-    function showPreview() {
-
-        editor.hidden = true;
-        previewpanel.hidden = false;
-        result.style.display = 'none';
-
-        gridpreview.innerHTML = '';
-
-        items.forEach(it => {
-
-            const c = document.createElement('canvas');
-
-            c.width = 300;
-            c.height = 210;
-
-            const cctx = c.getContext('2d');
-
-            cctx.fillStyle = 'white';
-            cctx.fillRect(0, 0, 300, 210);
-
-            drawItem(
-                cctx,
-                it,
-                300,
-                210,
-                1 / 3,
-                1 / 3
-            );
-
-            const im = document.createElement('img');
-
-            im.src = c.toDataURL('image/jpeg', 0.85);
-
-            gridpreview.appendChild(im);
-
-        });
-
-    }
-
-    document.getElementById('editagain')
-        .addEventListener('click', () => {
-
-            index = 0;
-
-            showEditor();
-
-        });
-
-    // ---------------------------------
-    // L判画像作成
-    // ---------------------------------
-
-    document.getElementById('make')
-        .addEventListener('click', () => {
-
-            const out = document.createElement('canvas');
-
-            out.width = 1500;
-            out.height = 1051;
-
-            const c = out.getContext('2d');
-
-            c.fillStyle = '#fff';
-            c.fillRect(0, 0, out.width, out.height);
-
-            const gap = 12;
-
-            const cellW = (out.width - gap * 5) / 4;
-            const cellH = (out.height - gap * 5) / 4;
-
-            items.forEach((it, i) => {
-
-                const col = i % 4;
-                const row = Math.floor(i / 4);
-
-                const x = gap + col * (cellW + gap);
-                const y = gap + row * (cellH + gap);
-
-                c.save();
-
-                c.beginPath();
-                c.rect(x, y, cellW, cellH);
-                c.clip();
-
-                c.translate(x, y);
-
-                drawItem(
-                    c,
-                    it,
-                    cellW,
-                    cellH,
-                    cellW / CW,
-                    cellH / CH
-                );
-
-                c.restore();
-
-            });
-
-            out.toBlob(blob => {
-
-                if (!blob) {
-                    alert('画像を作成できませんでした。');
                     return;
                 }
 
-                const url = URL.createObjectURL(blob);
+                status.textContent = '写真を読み込んでいます…';
 
-                resultimg.src = url;
-                result.dataset.url = url;
-
-                result.style.display = 'block';
-                previewpanel.hidden = true;
-
-            }, 'image/jpeg', 0.96);
-
-        });
-
-    // ---------------------------------
-    // 保存・共有
-    // ---------------------------------
-
-    document.getElementById('save')
-        .addEventListener('click', async () => {
-
-            const url = result.dataset.url;
-
-            if (!url) return;
-
-            const blob = await (await fetch(url)).blob();
-
-            const file = new File(
-                [blob],
-                'L判16分割.jpg',
-                { type: 'image/jpeg' }
-            );
-
-            if (
-                navigator.canShare &&
-                navigator.canShare({ files: [file] })
-            ) {
+                items = [];
 
                 try {
 
-                    await navigator.share({
-                        files: [file],
-                        title: 'L判16分割'
-                    });
+                    for (const file of files) {
 
-                    return;
+                        status.textContent =
+                            `写真を読み込み中… ${items.length + 1} / 16`;
 
-                } catch (e) {
+                        const url = URL.createObjectURL(file);
+                        const source = new Image();
 
-                    if (e.name === 'AbortError') return;
+                        await new Promise((resolve, reject) => {
+
+                            source.onload = resolve;
+                            source.onerror = reject;
+
+                            source.src = url;
+
+                        });
+
+                        // メモリ負荷軽減のため最大1800pxに縮小
+                        const maxSide = 1800;
+
+                        const ratio = Math.min(
+                            1,
+                            maxSide / Math.max(
+                                source.naturalWidth,
+                                source.naturalHeight
+                            )
+                        );
+
+                        const small = document.createElement('canvas');
+
+                        small.width = Math.max(
+                            1,
+                            Math.round(source.naturalWidth * ratio)
+                        );
+
+                        small.height = Math.max(
+                            1,
+                            Math.round(source.naturalHeight * ratio)
+                        );
+
+                        small.getContext('2d', { alpha: false })
+                            .drawImage(
+                                source,
+                                0,
+                                0,
+                                small.width,
+                                small.height
+                            );
+
+                        source.src = '';
+
+                        URL.revokeObjectURL(url);
+
+                        items.push({
+                            file,
+                            img: small,
+                            zoom: 1,
+                            x: 0,
+                            y: 0,
+                            rotation: 0
+                        });
+
+                    }
+
+                    index = 0;
+
+                    status.textContent =
+                        '16枚読み込みました。1枚ずつトリミングしてください。';
+
+                    showEditor();
+
+                } catch (err) {
+
+                    status.textContent =
+                        '写真を読み込めませんでした。別の写真でお試しください。';
 
                 }
 
+            });
+
+            // ---------------------------------
+            // ドラッグ操作
+            // ---------------------------------
+
+            function point(e) {
+
+                const r = canvas.getBoundingClientRect();
+
+                return {
+                    x: (e.clientX - r.left) * CW / r.width,
+                    y: (e.clientY - r.top) * CH / r.height
+                };
+
             }
 
-            const a = document.createElement('a');
+            canvas.addEventListener('pointerdown', e => {
 
-            a.href = url;
-            a.download = 'L判16分割.jpg';
+                pointer = e.pointerId;
 
-            a.click();
+                canvas.setPointerCapture(pointer);
 
-            alert(
-                '画像をダウンロードしました。写真アプリに保存する場合は、画像を開いて共有メニューから「画像を保存」を選んでください。'
-            );
+                dragStart = {
+                    p: point(e),
+                    x: items[index].x,
+                    y: items[index].y
+                };
 
-        });
+            });
 
-    // ---------------------------------
-    // 最初から作る
-    // ---------------------------------
+            canvas.addEventListener('pointermove', e => {
 
-    document.getElementById('restart')
-        .addEventListener('click', () => {
+                if (pointer !== e.pointerId || !dragStart) return;
 
-            items = [];
+                const p = point(e);
 
-            picker.value = '';
+                items[index].x =
+                    dragStart.x + p.x - dragStart.p.x;
 
-            editor.hidden = true;
-            previewpanel.hidden = true;
+                items[index].y =
+                    dragStart.y + p.y - dragStart.p.y;
 
-            result.style.display = 'none';
+                draw();
 
-            status.textContent =
-                'まず写真を16枚選択してください。';
+            });
 
-        });
+            const end = () => {
 
-})();
-</script>
+                pointer = null;
+                dragStart = null;
+
+            };
+
+            canvas.addEventListener('pointerup', end);
+            canvas.addEventListener('pointercancel', end);
+
+            // ---------------------------------
+            // 拡大・縮小
+            // ---------------------------------
+
+            zoom.addEventListener('input', () => {
+
+                items[index].zoom = Number(zoom.value);
+
+                draw();
+
+            });
+
+            // ---------------------------------
+            // 90度回転
+            // ---------------------------------
+
+            document.getElementById('rotate')
+                .addEventListener('click', () => {
+
+                    if (!items[index]) return;
+
+                    items[index].rotation =
+                        ((items[index].rotation || 0) + 90) % 360;
+
+                    draw();
+
+                });
+
+            // ---------------------------------
+            // 前へ・次へ
+            // ---------------------------------
+
+            prev.addEventListener('click', () => {
+
+                index = Math.max(0, index - 1);
+
+                draw();
+
+            });
+
+            next.addEventListener('click', () => {
+
+                if (index < 15) {
+
+                    index++;
+
+                    draw();
+
+                } else {
+
+                    showPreview();
+
+                }
+
+            });
+
+            // ---------------------------------
+            // 4×4プレビュー
+            // ---------------------------------
+
+            function showPreview() {
+
+                editor.hidden = true;
+                previewpanel.hidden = false;
+                result.style.display = 'none';
+
+                gridpreview.innerHTML = '';
+
+                items.forEach(it => {
+
+                    const c = document.createElement('canvas');
+
+                    c.width = 300;
+                    c.height = 210;
+
+                    const cctx = c.getContext('2d');
+
+                    cctx.fillStyle = 'white';
+                    cctx.fillRect(0, 0, 300, 210);
+
+                    drawItem(
+                        cctx,
+                        it,
+                        300,
+                        210,
+                        1 / 3,
+                        1 / 3
+                    );
+
+                    const im = document.createElement('img');
+
+                    im.src = c.toDataURL('image/jpeg', 0.85);
+
+                    gridpreview.appendChild(im);
+
+                });
+
+            }
+
+            document.getElementById('editagain')
+                .addEventListener('click', () => {
+
+                    index = 0;
+
+                    showEditor();
+
+                });
+
+            // ---------------------------------
+            // L判画像作成
+            // ---------------------------------
+
+            document.getElementById('make')
+                .addEventListener('click', () => {
+
+                    const out = document.createElement('canvas');
+
+                    out.width = 1500;
+                    out.height = 1051;
+
+                    const c = out.getContext('2d');
+
+                    c.fillStyle = '#fff';
+                    c.fillRect(0, 0, out.width, out.height);
+
+                    const gap = 12;
+
+                    const cellW = (out.width - gap * 5) / 4;
+                    const cellH = (out.height - gap * 5) / 4;
+
+                    items.forEach((it, i) => {
+
+                        const col = i % 4;
+                        const row = Math.floor(i / 4);
+
+                        const x = gap + col * (cellW + gap);
+                        const y = gap + row * (cellH + gap);
+
+                        c.save();
+
+                        c.beginPath();
+                        c.rect(x, y, cellW, cellH);
+                        c.clip();
+
+                        c.translate(x, y);
+
+                        drawItem(
+                            c,
+                            it,
+                            cellW,
+                            cellH,
+                            cellW / CW,
+                            cellH / CH
+                        );
+
+                        c.restore();
+
+                    });
+
+                    out.toBlob(blob => {
+
+                        if (!blob) {
+                            alert('画像を作成できませんでした。');
+                            return;
+                        }
+
+                        const url = URL.createObjectURL(blob);
+
+                        resultimg.src = url;
+                        result.dataset.url = url;
+
+                        result.style.display = 'block';
+                        previewpanel.hidden = true;
+
+                    }, 'image/jpeg', 0.96);
+
+                });
+
+            // ---------------------------------
+            // 保存・共有
+            // ---------------------------------
+
+            document.getElementById('save')
+                .addEventListener('click', async () => {
+
+                    const url = result.dataset.url;
+
+                    if (!url) return;
+
+                    const blob = await (await fetch(url)).blob();
+
+                    const file = new File(
+                        [blob],
+                        'L判16分割.jpg',
+                        { type: 'image/jpeg' }
+                    );
+
+                    if (
+                        navigator.canShare &&
+                        navigator.canShare({ files: [file] })
+                    ) {
+
+                        try {
+
+                            await navigator.share({
+                                files: [file],
+                                title: 'L判16分割'
+                            });
+
+                            return;
+
+                        } catch (e) {
+
+                            if (e.name === 'AbortError') return;
+
+                        }
+
+                    }
+
+                    const a = document.createElement('a');
+
+                    a.href = url;
+                    a.download = 'L判16分割.jpg';
+
+                    a.click();
+
+                    alert(
+                        '画像をダウンロードしました。写真アプリに保存する場合は、画像を開いて共有メニューから「画像を保存」を選んでください。'
+                    );
+
+                });
+
+            // ---------------------------------
+            // 最初から作る
+            // ---------------------------------
+
+            document.getElementById('restart')
+                .addEventListener('click', () => {
+
+                    items = [];
+
+                    picker.value = '';
+
+                    editor.hidden = true;
+                    previewpanel.hidden = true;
+
+                    result.style.display = 'none';
+
+                    status.textContent =
+                        'まず写真を16枚選択してください。';
+
+                });
+
+        })();
+    </script>
 
 </body>
+
 </html>
